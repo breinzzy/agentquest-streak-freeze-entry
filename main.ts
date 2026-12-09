@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Dated Daily Badges (v2) — one sentence to grow AgentQuest.
 //
@@ -21,3 +21,13 @@ if (line.length < 1 || line.length > 240) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
+
+// Verify the write: read the file back and fail loudly if it does not
+// contain exactly the entry sentence (catches truncated or altered writes
+// before the judge ever sees the file).
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== line) {
+  throw new Error(
+    `entry.txt mismatch: expected ${line.length} characters, got ${written.length}`,
+  );
+}
