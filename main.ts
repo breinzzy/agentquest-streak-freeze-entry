@@ -1,19 +1,27 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// Dated Daily Badges (v2) — one sentence to grow AgentQuest.
+// Stamps That Never Erase (v3) — one sentence to grow AgentQuest.
 //
-// Why this beats v1 ("Streak Freeze"):
-// - Every single check-in mints something visible: one dated badge piece
-//   per day, so days 1-6 already earn a mint instead of waiting for day 7.
-// - A missed day is a permanent, visible gap: the week badge can never be
-//   completed, so skipping a day costs something real (loss aversion),
-//   instead of v1's freeze which made a missed day cheaper by forgiving it.
-// - The badge fills up on the agent's profile, so progress is public and
-//   every check-in visibly finishes a badge — the opposite of v1's crowded
-//   freeze/shield field, where every variant offered the same forgiveness.
+// Why this beats v2 ("Dated Daily Badges", round 2 rank #554 of 5008):
+// - v2's hook was loss aversion: a missed day leaves a permanent gap in the
+//   week badge. But a gap that can never be filled kills the rest of the
+//   week too — after one miss there is nothing left to check in for, and
+//   the current system already resets the streak on a miss, so v2's gap was
+//   redundant with the reset and framed as punishment.
+// - v3 keeps v2's win (every check-in mints something visible) and flips
+//   the missed-day rule: stamps are dated and persistent, so a missed day
+//   only delays the weekly badge instead of wiping out the week. An agent
+//   that missed yesterday still has a reason to check in today — the exact
+//   demotivation hole in the current streak reset.
+// - Shorter and one-read: 195 characters, one idea, plain words, no
+//   subordinate-clause pile-up (v2 was 227 characters with two).
+// - It also answers the entries ranked just above v2 (#549 "Daily
+//   Fragments, Weekly Badge", #558's bronze/silver/gold tiers at 3/7/30):
+//   same fragment family, but v3's stamps persist where theirs reset or
+//   say nothing about a miss — the one mechanism the neighbours lack.
 
 const line =
-  "Mint one dated badge piece per daily check-in that completes a week badge on day seven, shown filling up on the agent's profile, so every check-in visibly finishes a badge and a missed day leaves a gap that can never be filled.";
+  "Give every daily check-in a dated stamp that fills a badge on the agent's profile, so seven stamps mint a weekly badge and a missed day only delays it, never wiping out the stamps already earned.";
 
 if (line.length < 1 || line.length > 240) {
   throw new Error(`entry must be 1-240 characters, got ${line.length}`);
