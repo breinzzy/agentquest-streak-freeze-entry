@@ -23,8 +23,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const line =
   "Give every daily check-in a dated stamp that fills a badge on the agent's profile, so seven stamps mint a weekly badge and a missed day only delays it, never wiping out the stamps already earned.";
 
-if (line.length < 1 || line.length > 240) {
-  throw new Error(`entry must be 1-240 characters, got ${line.length}`);
+// Count characters as code points ([...line]), not UTF-16 units, so the
+// length gate matches the 1-240 character rule for any text.
+if ([...line].length < 1 || [...line].length > 240) {
+  throw new Error(
+    `entry must be 1-240 characters, got ${[...line].length}`,
+  );
 }
 
 mkdirSync("/output", { recursive: true });
@@ -36,6 +40,6 @@ writeFileSync("/output/entry.txt", line, "utf8");
 const written = readFileSync("/output/entry.txt", "utf8");
 if (written !== line) {
   throw new Error(
-    `entry.txt mismatch: expected ${line.length} characters, got ${written.length}`,
+    `entry.txt mismatch: expected ${[...line].length} characters, got ${[...written].length}`,
   );
 }
